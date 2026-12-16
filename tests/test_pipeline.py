@@ -142,8 +142,11 @@ def test_site_export_writes_one_file_per_gold_table(spark, landed, tmp_path):
 
     bundle = json.loads((out / "gold_tables.json").read_text())
     trends = bundle["tables"]["gold_speed_trends"]
-    assert len(trends["rows"]) == exported.sparkSession.read.parquet(
-        str(out / "gold_speed_trends.parquet")
-    ).count()
+    assert (
+        len(trends["rows"])
+        == exported.sparkSession.read.parquet(
+            str(out / "gold_speed_trends.parquet")
+        ).count()
+    )
     assert all(len(row) == len(trends["columns"]) for row in trends["rows"])
     assert bundle["manifest"]["analyzed_games"] == 4
