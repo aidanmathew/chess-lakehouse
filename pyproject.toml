@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "chess-lakehouse"
+version = "0.1.0"
+description = "A medallion lakehouse for the Lichess open game database, built with PySpark for Databricks."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["zstandard>=0.22"]
+
+[project.optional-dependencies]
+# Databricks provides Spark; install this extra to run locally.
+local = ["pyspark>=3.5,<5"]
+dev = ["pyspark>=3.5,<5", "pytest>=8", "ruff>=0.5"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 88
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.ruff.lint.per-file-ignores]
+# Databricks notebooks get spark, dbutils and display from the runtime, and
+# import after their setup cells.
+"notebooks/*" = ["F821", "E402", "I001"]
