@@ -2,7 +2,8 @@
 
 A medallion lakehouse for the [Lichess open database](https://database.lichess.org):
 every rated game played on Lichess, published monthly under CC0. Built with PySpark
-for Databricks and Unity Catalog, and runs on a laptop with the same code.
+for Databricks and Unity Catalog, and runs on a laptop with the same code. Verified
+on Databricks Free Edition.
 
 The current build processes **2.9 million games from 15 months (2013 to 2026) in
 about 9 minutes on a 4-core machine**, with automated data-quality checks that have
@@ -134,8 +135,12 @@ SELECT * FROM 'lakehouse/gold_speed_trends/*.parquet' ORDER BY source_month;
 
 ## Run it on Databricks
 
-Works on [Databricks Free Edition](https://www.databricks.com/learn/free-edition)
-with serverless compute.
+Runs on [Databricks Free Edition](https://www.databricks.com/learn/free-edition)
+with serverless compute. A Databricks run of January 2013 matched the local run
+exactly: 121,332 games in bronze, 121,114 in silver, 218 quarantined, and the same
+gold figures. Unity Catalog records the lineage between the tables on its own:
+
+![Unity Catalog lineage from silver_games to gold_speed_trends](docs/databricks-lineage.png)
 
 1. In your workspace, create a Git folder from this repository
    (**Workspace → Create → Git folder**).
